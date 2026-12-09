@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Sulthan Hotel | Menu</title>
+  <style>
+    :root {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #29342d;
+      background: #f5f4ef;
+      font-synthesis: none;
+      --forest: #315a45;
+      --line: #e7e7df;
+      --muted: #81877f;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      height: 100vh;
+      overflow: hidden;
+      display: grid;
+      place-items: start center;
+      margin: 0;
+      padding: 22px;
+      background:
+        linear-gradient(135deg, rgba(44, 28, 18, .34), rgba(239, 225, 196, .12)),
+        url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=85")
+          center / cover no-repeat fixed,
+        #dfe6dc;
+    }
+    .menu-shell {
+      width: min(100%, 1080px);
+      height: min(940px, calc(100vh - 44px));
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .72);
+      background: rgba(255, 255, 252, .94);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 25px 75px rgba(19, 38, 27, .32);
+    }
+    .topbar {
+      flex: 0 0 auto;
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 28px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: transparent;
+    }
+    .brand-mark svg { width: 48px; height: 48px; }
+    .brand-title { margin: 0; color: #293d30; font-family: Georgia, serif; font-size: 18px; font-weight: 400; }
+    .brand-subtitle { margin: 4px 0 0; color: var(--muted); font-size: 10px; }
+    .menu-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px clamp(18px, 4vw, 42px) 36px;
+    }
+    .menu-intro { margin: 0 0 22px; text-align: center; }
+    .menu-kicker { color: #8a7136; font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    .menu-intro h2 { margin: 7px 0; color: #2f4334; font-family: Georgia, serif; font-size: clamp(26px, 4vw, 34px); font-weight: 400; }
+    .menu-note { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .menu-groups {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .menu-group {
+      min-width: 0;
+      border: 1px solid #e5e7df;
+      padding: 16px;
+      background: rgba(255, 255, 255, .82);
+    }
+    .menu-group h3 {
+      margin: 0 0 12px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--line);
+      color: #526954;
+      font-family: Georgia, serif;
+      font-size: 16px;
+      font-weight: 400;
+    }
+    .menu-items {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .menu-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #e8e9e2;
+      background: #fff;
+      color: #4a544b;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .menu-price { flex: 0 0 auto; color: #315a45; font-size: 11px; white-space: nowrap; }
+    .combo-item {
+      border-color: #d7c79d;
+      background: #fbf7eb;
+      color: #69552b;
+    }
+    @media (max-width: 560px) {
+      body { padding: 0; }
+      .menu-shell { width: 100%; height: 100vh; min-height: 0; border: 0; }
+      .topbar { min-height: 72px; padding: 10px 15px; }
+      .menu-content { padding: 22px 14px 28px; }
+      .menu-groups { grid-template-columns: 1fr; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="menu-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 80 80" focusable="false">
+            <circle cx="40" cy="40" r="37" fill="#274635" stroke="#d8bd78" stroke-width="2"/>
+            <circle cx="40" cy="40" r="32" fill="none" stroke="#f4e8c2" stroke-opacity=".55"/>
+            <path d="M21 23l10 8 9-14 9 14 10-8-5 21H26z" fill="#e5d09a"/>
+            <circle cx="21" cy="23" r="2" fill="#fff0bd"/>
+            <circle cx="40" cy="17" r="2" fill="#fff0bd"/>
+            <circle cx="59" cy="23" r="2" fill="#fff0bd"/>
+            <path d="M28 46h24" stroke="#d8bd78" stroke-width="1.5"/>
+            <text x="40" y="66" fill="#fff8e8" font-family="Georgia, serif" font-size="18" font-weight="bold" letter-spacing="1" text-anchor="middle">SH</text>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">SULTHAN HOTEL 🍽️</h1>
+            <p class="brand-subtitle">Indian &amp; Chinese Restaurant · Taste the Royal Flavour! 👑</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="menu-content" aria-labelledby="menu-title">
+        <div class="menu-intro">
+          <div class="menu-kicker">Sulthan Hotel</div>
+          <h2 id="menu-title">Our Menu</h2>
+          <p class="menu-note">Indian &amp; Chinese favourites · Prices in INR</p>
+        </div>
+        <div class="menu-groups">
+            <section class="menu-group" aria-labelledby="dosa-heading">
+              <h3 id="dosa-heading">Dosa</h3>
+              <div class="menu-items">
+                <span class="menu-item">Normal Dosa</span>
+                <span class="menu-item">Ghee Dosa</span>
+                <span class="menu-item">Podi Dosa</span>
+                <span class="menu-item">Special Dosa</span>
+                <span class="menu-item">Egg Dosa</span>
+                <span class="menu-item">Chicken Dosa</span>
+                <span class="menu-item">Mutton Dosa</span>
+              </div>
+            </section>
+            <section class="menu-group" aria-labelledby="parotta-heading">
+              <h3 id="parotta-heading">Parotta</h3>
+              <div class="menu-items">
+                <span class="menu-item">Parotta</span>
+                <span class="menu-item">Ceylon Parotta</span>
+                <span class="menu-item">Chicken Ceylon Parotta</span>
+                <span class="menu-item">Elaiparotta</span>
+                <span class="menu-item">Chilli Parotta</span>
+                <span class="menu-item">Veg Chu Parotta</span>
+                <span class="menu-item">Mutta Parotta</span>
+                <span class="menu-item">Chicken Mutta Parotta</span>
+              </div>
+            </section>
+            <section class="menu-group" aria-labelledby="rice-heading">
+              <h3 id="rice-heading">Rice &amp; Noodles</h3>
+              <div class="menu-items">
+                <span class="menu-item">Chicken Fried Rice</span>
+                <span class="menu-item">Chicken Biryani</span>
+                <span class="menu-item">Mutton Biryani</span>
+                <span class="menu-item">Veg Fried Rice</span>
+                <span class="menu-item">Veg Noodles</span>
+                <span class="menu-item">Chicken Noodles</span>
+                <span class="menu-item">Chicken Schezwan Rice</span>
+                <span class="menu-item">Chicken Schezwan Noodles</span>
+                <span class="menu-item">Chicken Manchurian Rice</span>
+                <span class="menu-item">Chicken Manchurian Noodles</span>
+                <span class="menu-item">Mushroom Schezwan Fried Rice</span>
+                <span class="menu-item">Mushroom Garlic Fried Rice</span>
+                <span class="menu-item">Paneer Rice</span>
+              </div>
+            </section>
+            <section class="menu-group" aria-labelledby="meals-heading">
+              <h3 id="meals-heading">Meals</h3>
+              <div class="menu-items">
+                <span class="menu-item">Veg Meal</span>
+                <span class="menu-item">Non-Veg Meals</span>
+              </div>
+            </section>
+            <section class="menu-group" aria-labelledby="starters-heading">
+              <h3 id="starters-heading">Starters &amp; Gravies</h3>
+              <div class="menu-items">
+                <span class="menu-item">Paneer 65</span>
+                <span class="menu-item">Chicken 65</span>
+                <span class="menu-item">Chicken 65 Gravy</span>
+                <span class="menu-item">Gobi 65</span>
+                <span class="menu-item">Mushroom 65</span>
+                <span class="menu-item">Chicken Manchurian</span>
+                <span class="menu-item">Chicken Manchurian Gravy</span>
+                <span class="menu-item">Mushroom Manchurian Gravy/Dry</span>
+                <span class="menu-item">Chicken Leg Piece</span>
+                <span class="menu-item">Chicken Leg Piece Gravy</span>
+                <span class="menu-item">Chicken Leg Piece Roast</span>
+                <span class="menu-item">Chicken Lollipop (4 Pieces)</span>
+                <span class="menu-item">Chicken Crispy</span>
+                <span class="menu-item">Dragon Chicken with Cashew Nuts</span>
+                <span class="menu-item">Boneless Chicken (100g)</span>
+                <span class="menu-item">Boneless Chicken Lemon Chilli</span>
+                <span class="menu-item">Chettinad Chilli Chicken Gravy</span>
+                <span class="menu-item">Paneer Butter Masala</span>
+                <span class="menu-item">Mutton Roast</span>
+                <span class="menu-item">Mutton Sukka Gravy</span>
+              </div>
+            </section>
+            <section class="menu-group" aria-labelledby="combos-heading">
+              <h3 id="combos-heading">Combos</h3>
+              <div class="menu-items">
+                <span class="menu-item combo-item">2 Parotta + 100g Boneless Chicken</span>
+                <span class="menu-item combo-item">Chicken Combo Biryani Rice (Serves 2–3)</span>
+                <span class="menu-item combo-item">Mutton Combo Biryani Rice (Serves 2–3)</span>
+              </div>
+            </section>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll(".menu-group").forEach((group) => {
+      const isDosaCategory = group.querySelector("h3").textContent.trim() === "Dosa";
+      group.querySelectorAll(".menu-item").forEach((item) => {
+        const name = item.textContent.trim();
+        let price = 120;
+        if (item.classList.contains("combo-item")) {
+          price = 160;
+        } else if (name === "Normal Dosa") {
+          price = 50;
+        } else if (name === "Chicken Biryani" || name === "Mutton Biryani") {
+          price = 200;
+        } else if (isDosaCategory) {
+          price = 100;
+        }
+
+        const label = document.createElement("span");
+        label.textContent = name;
+        const amount = document.createElement("strong");
+        amount.className = "menu-price";
+        amount.textContent = `₹${price}`;
+        item.replaceChildren(label, amount);
+      });
+    });
+  </script>
+</body>
+</html>
